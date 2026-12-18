@@ -3,7 +3,7 @@ import './Hero.css'
 import profilePhoto from '../assets/profile.png'
 import VideoIcon from './VideoIcon'
 
-const PHRASES = ['Good Vibes.', 'Reliable Edits.']
+const PHRASES = ['Good Vibes.', 'Reliable Content.']
 
 export default function Hero() {
   const [display, setDisplay] = useState('')
@@ -113,7 +113,7 @@ export default function Hero() {
   return (
     <section className="hero">
       <div className="hero-left">
-        <span className="tag-pill">✦ Your Trusted Video Editor</span>
+        <span className="tag-pill">✦ High Quality Content</span>
         <h1 className="hero-typing" aria-live="polite" aria-atomic="true">
           <span className="hero-typing-text">
             {display.split('').map((ch, i) => (
@@ -125,8 +125,8 @@ export default function Hero() {
           <span className="hero-cursor" aria-hidden="true" />
         </h1>
         <p>
-          Hi, I'm Nix! Video editor and 3D artist. I specialize in turning
-          your videos and ideas into high-retention reels and 3D visuals,
+          Hi, I'm Nix! Video editor and thumbnail designer. I specialize in turning
+          your videos and ideas into high-retention reels and clickable thumbnails,
           focusing on quality and communication. Let's grow your channel
           together!
         </p>
