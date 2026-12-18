@@ -6,5 +6,5 @@ import react from '@vitejs/plugin-react'
 // from /Portfolio/ (must match the repo name). Local `npm run dev` stays at root.
 export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: command === 'build' ? '/Portfolio/' : '/',
+  base: command === 'build' ? '/' : '/',
 }))
