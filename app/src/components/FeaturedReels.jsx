@@ -1,50 +1,38 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
 import ReelCard from './ReelCard'
 import { fetchYouTubeStats } from '../lib/youtubeStats'
+import reel1Poster from '../assets/reel-1.jpg'
+import reel2Poster from '../assets/reel-2.jpg'
+import reel3Poster from '../assets/reel-3.jpg'
 import reel2Video from '../assets/reel2.mp4'
-import './FeaturedReels.css'
 
 const API_KEY = import.meta.env.VITE_YT_API_KEY
 const REFRESH_MS = 5 * 60 * 1000 // re-poll every 5 minutes while the page is open
 
+// Figures below are the design defaults from Portfolio.figcraft; reels linked
+// to YouTube override them with live view/like counts when the API key works.
 const reels = [
   {
-    badge: 'HIGH RETENTION',
-    badgeColor: 'pink',
-    videoId: 'sbDRAsFKRms', // embedded player + live view/like counts
-    category: '⚡ FAST-PACED HOOK',
-    categoryColor: 'pink',
-    heading: 'How-To Style',
-    description:
-      'Focuses on clear visuals for new players to have a point of reference.',
+    videoId: 'sbDRAsFKRms',
+    poster: reel1Poster,
+    views: '46.7K',
+    likes: '1.2K',
   },
   {
-    badge: 'FUN TIME',
-    badgeColor: 'blue',
-    videoSrc: reel2Video, // self-hosted Instagram reel; stats stay manual
-    category: '🤣 RELATABLE MEME',
-    categoryColor: 'blue',
-    heading: 'A Moment Of Laughter',
+    videoSrc: reel2Video,
+    poster: reel2Poster,
     views: '656K',
     likes: '34K',
-    description:
-      'Popular meme formats that go viral and make your viewers have a good laugh.',
   },
   {
-    badge: 'ENGAGING TUTORIAL',
-    badgeColor: 'yellow',
-    videoId: 'p0nJ6_oWiI4', // embedded player + live stats
-    category: '💬 HIGH ENGAGEMENT',
-    categoryColor: 'purple',
-    heading: 'Value-Driven Short',
-    description:
-      'Fast information delivery with clear call-outs and zoom-ins for maximum clarity.',
+    videoId: 'p0nJ6_oWiI4',
+    poster: reel3Poster,
+    views: '18K',
+    likes: '1.1K',
   },
 ]
 
 // Live YouTube view/like counts keyed by video id. Re-polls periodically.
-// Returns {} when the key/API is unavailable (→ those reels render "-").
 function useYouTubeStats(ids) {
   const [stats, setStats] = useState({})
   const key = ids.join(',')
@@ -69,41 +57,31 @@ function useYouTubeStats(ids) {
 }
 
 export default function FeaturedReels() {
-  const statsIds = reels.map((r) => r.videoId ?? r.statsId).filter(Boolean)
+  const statsIds = reels.map((r) => r.videoId).filter(Boolean)
   const liveStats = useYouTubeStats(statsIds)
 
   return (
-    <section className="reels" id="reels">
-      <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: [0.455, 0.03, 0.515, 0.955] }}>
-        Featured Reels
-      </motion.h2>
-      <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.15, duration: 0.5 }}>
-        Crafting finger-stopping hooks.
-      </motion.p>
-      <motion.div
-        className="reel-grid"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }}
-      >
+    <section
+      id="reels"
+      aria-label="Reels"
+      className="mx-auto w-[min(1180px,calc(100%_-_56px))] px-1 pt-[69px] text-center max-sm:pt-14"
+    >
+      <h2 className="text-[38px] font-extrabold leading-[1.34] text-white max-sm:text-[30px]">
+        Reels
+      </h2>
+      <div className="mt-14 grid grid-cols-3 gap-[30px] max-lg:mx-auto max-lg:max-w-[360px] max-lg:grid-cols-1 max-sm:mt-10 max-sm:max-w-[340px]">
         {reels.map((reel) => {
-          const id = reel.videoId ?? reel.statsId
-          const live = id ? liveStats[id] : undefined
-          const views = id ? live?.views ?? '-' : reel.views
-          const likes = id ? live?.likes ?? '-' : reel.likes
+          const live = reel.videoId ? liveStats[reel.videoId] : undefined
           return (
-            <motion.div
-              key={reel.heading}
-              variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }}
-              transition={{ duration: 0.6, ease: [0.455, 0.03, 0.515, 0.955] }}
-              whileHover={{ scale: 1.04, transition: { duration: 0.22, ease: 'easeOut' } }}
-            >
-              <ReelCard {...reel} views={views} likes={likes} />
-            </motion.div>
+            <ReelCard
+              key={reel.videoId ?? reel.videoSrc}
+              {...reel}
+              views={live?.views ?? reel.views}
+              likes={live?.likes ?? reel.likes}
+            />
           )
         })}
-      </motion.div>
+      </div>
     </section>
   )
 }

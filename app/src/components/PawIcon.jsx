@@ -1,7 +1,7 @@
 // Original paw-print icon (royalty-free). White fill to sit on the pink logo dot.
 export default function PawIcon() {
   return (
-    <svg className="paw-icon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+    <svg className="h-[58%] w-[58%]" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
       <ellipse cx="5.4" cy="12.6" rx="2" ry="2.7" />
       <ellipse cx="9.7" cy="8.2" rx="2.1" ry="2.9" />
       <ellipse cx="14.3" cy="8.2" rx="2.1" ry="2.9" />

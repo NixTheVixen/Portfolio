@@ -1,62 +1,56 @@
 import { useEffect, useRef, useState } from 'react'
-import './Hero.css'
 import profilePhoto from '../assets/profile.png'
 import VideoIcon from './VideoIcon'
 
 const PHRASES = ['Good Vibes.', 'Reliable Content.']
+const TYPE_SPEED = 110
+const DELETE_SPEED = 55
+const PAUSE_MS = 2600
 
 export default function Hero() {
-  const [display, setDisplay] = useState('')
+  // Start with the full headline from the design so first paint matches it;
+  // then cycle to the second phrase after a pause.
+  const [display, setDisplay] = useState(PHRASES[0])
   const [phraseIdx, setPhraseIdx] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
-  const timeoutRef = useRef(null)
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setDisplay(PHRASES[0])
-      return undefined
-    }
-
-    const typeSpeed = 110
-    const deleteSpeed = 55
-    const pauseMs = 1500
     const phrase = PHRASES[phraseIdx]
+    let timer
 
-    const tick = () => {
-      if (!isDeleting) {
-        if (display.length < phrase.length) {
-          setDisplay(phrase.slice(0, display.length + 1))
-          timeoutRef.current = setTimeout(tick, typeSpeed)
-        } else {
-          timeoutRef.current = setTimeout(() => setIsDeleting(true), pauseMs)
-        }
+    if (!isDeleting) {
+      if (display.length < phrase.length) {
+        timer = setTimeout(
+          () => setDisplay(phrase.slice(0, display.length + 1)),
+          TYPE_SPEED,
+        )
       } else {
-        if (display.length > 0) {
-          setDisplay(phrase.slice(0, display.length - 1))
-          timeoutRef.current = setTimeout(tick, deleteSpeed)
-        } else {
-          setIsDeleting(false)
-          setPhraseIdx((i) => (i + 1) % PHRASES.length)
-        }
+        timer = setTimeout(() => setIsDeleting(true), PAUSE_MS)
       }
+    } else if (display.length > 0) {
+      timer = setTimeout(
+        () => setDisplay(phrase.slice(0, display.length - 1)),
+        DELETE_SPEED,
+      )
+    } else {
+      timer = setTimeout(() => {
+        setIsDeleting(false)
+        setPhraseIdx((i) => (i + 1) % PHRASES.length)
+      }, 250)
     }
 
-    timeoutRef.current = setTimeout(tick, isDeleting ? deleteSpeed : typeSpeed)
-    return () => clearTimeout(timeoutRef.current)
+    return () => clearTimeout(timer)
   }, [display, isDeleting, phraseIdx])
 
-  // keep display in sync when phraseIdx changes after delete
-  useEffect(() => {
-    // no-op, handled above
-  }, [phraseIdx])
-
+  const heroRef = useRef(null)
   const sceneRef = useRef(null)
 
+  // Subtle 3D tilt on the profile card that follows the pointer across the hero.
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     if (window.matchMedia('(pointer: coarse)').matches) return undefined
     const scene = sceneRef.current
-    const hero = document.querySelector('.hero')
+    const hero = heroRef.current
     if (!scene || !hero) return undefined
 
     let raf = 0
@@ -69,7 +63,7 @@ export default function Hero() {
       const rotateY = targetX * 7
       const rotateX = -targetY * 7
       const distToUpperRight = Math.hypot(targetX - 1, targetY + 1)
-      // 0 at upper-right corner, ~2.8 at opposite corner → move back most at corner
+      // 0 at upper-right corner, ~2.8 at opposite corner -> move back most at corner
       const back = Math.max(0, 1 - distToUpperRight / 2.6) * -22
       const tx = targetX * 8
       const ty = targetY * 8
@@ -111,51 +105,102 @@ export default function Hero() {
   }, [])
 
   return (
-    <section className="hero">
-      <div className="hero-left">
-        <span className="tag-pill">✦ High Quality Content</span>
-        <h1 className="hero-typing" aria-live="polite" aria-atomic="true">
-          <span className="hero-typing-text">
+    <section
+      ref={heroRef}
+      className="relative mx-auto mt-[69px] flex w-[min(1180px,calc(100%_-_56px))] items-center justify-between gap-10 overflow-hidden rounded-[36px] border border-white/70 bg-[linear-gradient(150deg,#fffafc_0%,#fdeef7_45%,#eef6fe_100%)] px-14 pb-[60px] pt-14 shadow-panel max-lg:mt-8 max-lg:flex-col max-lg:px-7 max-lg:pb-11 max-lg:pt-10 max-lg:text-center max-sm:mt-5 max-sm:rounded-[28px] max-sm:px-5 max-sm:pb-10 max-sm:pt-9"
+    >
+      {/* soft aurora glow in the panel corners for depth */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 -top-[120px] h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(189,224,248,0.55),transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-[140px] -left-[100px] h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(255,215,230,0.6),transparent_70%)]"
+      />
+
+      <div className="relative z-[2] max-w-[560px] max-lg:max-w-full">
+        <span className="mb-5 inline-block rounded-[20px] bg-brand-light px-4 py-[6px] text-[13px] font-semibold leading-[17px] text-brand max-tiny:text-xs">
+          $5 Thumbnails Available!
+        </span>
+        <h1
+          aria-live="polite"
+          aria-atomic="true"
+          className="flex min-h-[1.1em] items-center overflow-hidden whitespace-nowrap text-[56px] font-extrabold leading-[1.1] text-ink max-lg:mx-auto max-lg:justify-center max-sm:text-[clamp(24px,calc(11.85vw_-_13px),40px)]"
+        >
+          <span className="inline-flex flex-nowrap">
             {display.split('').map((ch, i) => (
-              <span key={`${phraseIdx}-${i}-${ch}`} className="hero-char" style={{ animationDelay: `${i * 0.02}s` }}>
+              <span
+                key={`${phraseIdx}-${i}-${ch}`}
+                className="inline-block animate-char-in opacity-0 will-change-transform motion-reduce:animate-none motion-reduce:opacity-100"
+                style={{ animationDelay: `${i * 0.02}s` }}
+              >
                 {ch === ' ' ? '\u00A0' : ch}
               </span>
             ))}
           </span>
-          <span className="hero-cursor" aria-hidden="true" />
+          <span
+            aria-hidden="true"
+            className="ml-1 inline-block h-[1em] w-[3px] shrink-0 animate-cursor-blink rounded-[2px] bg-brand align-middle motion-reduce:animate-none"
+          />
         </h1>
-        <p>
+        <p className="mx-auto mt-[25px] max-w-[480px] text-[17px] leading-[1.6] text-muted max-sm:text-base">
           Hi, I'm Nix! Video editor and thumbnail designer. I specialize in turning
           your videos and ideas into high-retention reels and clickable thumbnails,
           focusing on quality and communication. Let's grow your channel
           together!
         </p>
-        <div className="hero-actions">
+        <div className="mt-8 flex items-center gap-6 max-lg:flex-wrap max-lg:justify-center">
           <a
-            className="view-work-btn"
             href="https://ytjobs.co/talent/vitrine/588939"
             target="_blank"
             rel="noopener noreferrer"
+            className="inline-flex cursor-pointer items-center gap-2.5 rounded-[14px] bg-dark px-7 py-4 text-[15px] font-semibold leading-[20px] text-white shadow-dark transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_42px_-10px_rgba(31,36,48,0.55)]"
           >
             <VideoIcon />
             View My Work
           </a>
         </div>
       </div>
-      <div className="hero-right">
-        <div ref={sceneRef} className="pfp-scene">
-          <span className="fox-emoji">🦊</span>
-          <span className="snow-emoji">❄️</span>
-          <div className="hero-card">
-            <span className="flower-emoji">🌸</span>
-            <div className="hero-card-inner">
-              <div
-                className="profile-photo"
-                style={{ '--pfp': `url(${profilePhoto})` }}
-                role="img"
-                aria-label="Nix's Minecraft avatar"
-              />
-              <div className="handle-tag">@NixTheVixen</div>
+
+      <div className="relative z-[2] h-[420px] w-[420px] [perspective:900px] [transform-style:preserve-3d] max-lg:mt-12 max-lg:aspect-square max-lg:h-auto max-lg:w-[min(420px,100%)] max-sm:mt-10 max-sm:w-[min(340px,100%)]">
+        <div
+          ref={sceneRef}
+          className="relative h-full w-full [transform-style:preserve-3d] will-change-transform"
+        >
+          <div className="relative flex h-full w-full items-center justify-center rounded-[32px] bg-white p-5 shadow-[0_34px_70px_-24px_rgba(151,116,178,0.5),0_12px_28px_-16px_rgba(0,0,0,0.12)]">
+            <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[24px] bg-[linear-gradient(140deg,#ffd7e6_0%,#f6d2ef_30%,#d9d3f3_62%,#bfe0f8_100%)]">
+              <div className="absolute left-[24%] top-[20%] z-[1] h-[60%] w-[52%]">
+                <img
+                  src={profilePhoto}
+                  alt="Nix's Minecraft avatar"
+                  draggable="false"
+                  className="h-full w-full object-cover object-top [mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)]"
+                />
+                {/* slightly blurred copy blends the bottom cut instead of a crisp line */}
+                <img
+                  src={profilePhoto}
+                  alt=""
+                  aria-hidden="true"
+                  draggable="false"
+                  className="absolute inset-0 h-full w-full object-cover object-top blur-[4px] [mask-image:linear-gradient(to_bottom,transparent_70%,#000_88%,transparent_100%)]"
+                />
+              </div>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[56.6%] top-[17.9%] z-[3] inline-block select-none font-emoji text-[37px] leading-[1.08]"
+              >
+                ❄️
+              </span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[17.3%] top-[69.5%] z-[3] inline-block select-none font-emoji text-[37px] leading-[1.08]"
+              >
+                🌸
+              </span>
+              <div className="absolute bottom-[18px] z-[2] rounded-[20px] bg-white px-[26px] py-[11px] text-base font-bold leading-[21px] text-brand shadow-[0_12px_26px_-8px_rgba(151,116,178,0.5)]">
+                @NixTheVixen
+              </div>
             </div>
           </div>
         </div>

@@ -1,117 +1,66 @@
-import { useEffect, useRef, useState } from 'react'
-import './CustomCursor.css'
+import { useEffect, useRef } from 'react'
 
+// Pink dot cursor that follows the pointer (desktop / fine pointers only).
+// Elements opt into states with data-cursor="pink" | "hover";
+// links, buttons and [role="button"] get the default hover state.
 export default function CustomCursor() {
   const dotRef = useRef(null)
-  const [isHovering, setIsHovering] = useState(false)
-  const [isPinkHover, setIsPinkHover] = useState(false)
-  const [isOverYouTube, setIsOverYouTube] = useState(false)
-  const pos = useRef({ x: -100, y: -100 })
-  const target = useRef({ x: -100, y: -100 })
-  const rafRef = useRef(0)
 
   useEffect(() => {
+    if (typeof window === 'undefined') return undefined
     // Hide on touch / coarse pointer
     if (window.matchMedia('(pointer: coarse)').matches) return undefined
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // still show but without smoothing
+    const dot = dotRef.current
+    if (!dot) return undefined
+
+    const root = document.documentElement
+    let raf = 0
+    let x = -100
+    let y = -100
+    let scale = 1
+
+    const apply = () => {
+      raf = 0
+      dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`
     }
 
     const onMove = (e) => {
-      target.current.x = e.clientX
-      target.current.y = e.clientY
+      x = e.clientX
+      y = e.clientY
+      if (!raf) raf = requestAnimationFrame(apply)
     }
 
-    const onEnter = () => setIsHovering(true)
-    const onLeave = () => setIsHovering(false)
-    const onPinkEnter = () => {
-      setIsHovering(true)
-      setIsPinkHover(true)
+    const onOver = (e) => {
+      const el = e.target instanceof Element ? e.target : null
+      const pink = Boolean(el?.closest('[data-cursor="pink"]'))
+      const hovering =
+        pink || Boolean(el?.closest('a, button, [role="button"], [data-cursor="hover"]'))
+      scale = hovering ? 1.35 : 1
+      dot.dataset.state = pink ? 'blue' : hovering ? 'hover' : 'idle'
+      if (!raf) raf = requestAnimationFrame(apply)
     }
-    const onPinkLeave = () => {
-      setIsPinkHover(false)
-      setIsHovering(false)
-    }
-    const onYouTubeEnter = () => setIsOverYouTube(true)
-    const onYouTubeLeave = () => setIsOverYouTube(false)
-
-    const attachHover = () => {
-      const selectors = 'a, button, [role="button"], .view-work-btn, .btn-primary, .reel-thumb, .reel-card, .logo'
-      const pinkSelectors = '.hire-btn, .btn-outline, .nav-links li, .footer-links a'
-      const youTubeSelectors = '.reel-thumb--video, .reel-video'
-      document.querySelectorAll(selectors).forEach((el) => {
-        if (el.matches(pinkSelectors) || el.matches(youTubeSelectors)) return
-        el.addEventListener('mouseenter', onEnter)
-        el.addEventListener('mouseleave', onLeave)
-      })
-      document.querySelectorAll(pinkSelectors).forEach((el) => {
-        el.addEventListener('mouseenter', onPinkEnter)
-        el.addEventListener('mouseleave', onPinkLeave)
-      })
-      document.querySelectorAll(youTubeSelectors).forEach((el) => {
-        el.addEventListener('mouseenter', onYouTubeEnter)
-        el.addEventListener('mouseleave', onYouTubeLeave)
-      })
-      return () => {
-        document.querySelectorAll(selectors).forEach((el) => {
-          el.removeEventListener('mouseenter', onEnter)
-          el.removeEventListener('mouseleave', onLeave)
-        })
-        document.querySelectorAll(pinkSelectors).forEach((el) => {
-          el.removeEventListener('mouseenter', onPinkEnter)
-          el.removeEventListener('mouseleave', onPinkLeave)
-        })
-        document.querySelectorAll(youTubeSelectors).forEach((el) => {
-          el.removeEventListener('mouseenter', onYouTubeEnter)
-          el.removeEventListener('mouseleave', onYouTubeLeave)
-        })
-      }
-    }
-
-    let detach = attachHover()
-    // re-attach when DOM changes (SPA navigation)
-    const observer = new MutationObserver(() => {
-      detach()
-      detach = attachHover()
-    })
-    observer.observe(document.body, { childList: true, subtree: true })
-
-    const animate = () => {
-      // no smoothing — snap directly to mouse
-      pos.current.x = target.current.x
-      pos.current.y = target.current.y
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0) translate(-50%, -50%) scale(${isHovering ? 1.35 : 1})`
-      }
-      rafRef.current = requestAnimationFrame(animate)
-    }
-    rafRef.current = requestAnimationFrame(animate)
 
     window.addEventListener('mousemove', onMove, { passive: true })
-    document.documentElement.classList.add('has-custom-cursor')
+    document.addEventListener('mouseover', onOver, true)
+    root.classList.add('has-custom-cursor')
+    apply()
 
     return () => {
-      cancelAnimationFrame(rafRef.current)
+      cancelAnimationFrame(raf)
       window.removeEventListener('mousemove', onMove)
-      document.documentElement.classList.remove('has-custom-cursor')
-      document.documentElement.classList.remove('is-over-youtube')
-      observer.disconnect()
-      detach()
+      document.removeEventListener('mouseover', onOver, true)
+      root.classList.remove('has-custom-cursor')
     }
-  }, [isHovering, isOverYouTube])
+  }, [])
 
-  useEffect(() => {
-    if (isOverYouTube) document.documentElement.classList.add('is-over-youtube')
-    else document.documentElement.classList.remove('is-over-youtube')
-  }, [isOverYouTube])
-
-  const cls = [
-    'custom-cursor',
-    isHovering ? 'custom-cursor--hover' : '',
-    isPinkHover ? 'custom-cursor--pink' : '',
-    isOverYouTube ? 'custom-cursor--hidden' : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
-  return <div ref={dotRef} className={cls} aria-hidden="true" />
+  return (
+    <div
+      ref={dotRef}
+      data-custom-cursor
+      data-state="idle"
+      aria-hidden="true"
+      style={{ transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%)' }}
+      className="pointer-events-none fixed left-0 top-0 z-[10001] h-2.5 w-2.5 rounded-full bg-brand shadow-[0_0_4px_rgba(244,114,160,0.35)] transition-[background,box-shadow,opacity] duration-150 will-change-transform before:absolute before:left-1/2 before:top-1/2 before:h-5 before:w-5 before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-inherit before:opacity-[0.38] before:blur-[1.5px] before:content-[''] data-[state=hover]:shadow-[0_0_6px_rgba(244,114,160,0.55)] data-[state=blue]:bg-brand-blue data-[state=blue]:shadow-[0_0_6px_rgba(125,211,252,0.55)] motion-reduce:transition-none"
+    />
+  )
 }

@@ -1,7 +1,7 @@
 const ENDPOINT = 'https://www.googleapis.com/youtube/v3/videos'
 
 // 1234 -> "1.2K", 1500000 -> "1.5M", 950 -> "950"
-export function formatCount(value) {
+function formatCount(value) {
   const n = Number(value)
   if (!Number.isFinite(n)) return null
   if (n >= 1_000_000) return stripTrailingZero(n / 1_000_000) + 'M'

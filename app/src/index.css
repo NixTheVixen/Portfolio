@@ -1,71 +1,139 @@
-:root {
-  --pink: #f472a0;
-  --pink-light: #ffe4ee;
-  --blue: #7dd3fc;
-  --blue-light: #e0f2fe;
-  --purple: #a78bfa;
-  --lavender: #d8d2f2;
-  --dark: #1f2430;
-  --text-dark: #2b2b33;
-  --text-gray: #6b7280;
+@import "tailwindcss";
 
-  /* Layout: the content column the red-box bounds asked for. */
-  --maxw: 1180px;
-  --gutter: 28px;
-  --content-width: min(var(--maxw), calc(100% - var(--gutter) * 2));
+/* Design tokens from Portfolio.figcraft (Tailwind v4 theme). */
+@theme {
+  --font-sans: 'Segoe UI', Arial, sans-serif;
+  --font-emoji: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
 
-  /* Signature gradient (pink → lavender → sky blue), from the reference card. */
-  --grad-signature: linear-gradient(
-    140deg,
-    #ffd7e6 0%,
-    #f6d2ef 30%,
-    #d9d3f3 62%,
-    #bfe0f8 100%
-  );
-  --grad-hero-panel: linear-gradient(
-    150deg,
-    #fffafc 0%,
-    #fdeef7 45%,
-    #eef6fe 100%
-  );
-  --grad-cta-panel: linear-gradient(
-    150deg,
-    #fff4f9 0%,
-    #f1ecfb 52%,
-    #e9f5fe 100%
-  );
+  /* Extra max-width breakpoints used by the desktop-first responsive styles. */
+  --breakpoint-compact: 43.75rem; /* 700px */
+  --breakpoint-phone: 30rem; /* 480px */
+  --breakpoint-mobile: 26.25rem; /* 420px */
+  --breakpoint-micro: 21.25rem; /* 340px */
 
-  /* Heightened, tinted shadows for key CTAs and floating panels. */
+  --color-brand: #f472a0;
+  --color-brand-light: #ffe4ee;
+  --color-brand-blue: #7dd3fc;
+  --color-ink: #2b2b33;
+  --color-muted: #6b7280;
+  --color-dark: #1f2430;
+  --color-footer: #33373f;
+  --color-night: #161616;
+
   --shadow-pink: 0 14px 30px -6px rgba(244, 114, 160, 0.5);
   --shadow-dark: 0 16px 34px -8px rgba(31, 36, 48, 0.45);
-  --shadow-panel: 0 34px 70px -28px rgba(151, 116, 178, 0.45),
+  --shadow-panel:
+    0 34px 70px -28px rgba(151, 116, 178, 0.45),
     0 12px 30px -18px rgba(0, 0, 0, 0.12);
-}
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  --animate-char-in: char-in 0.18s ease forwards;
+  --animate-cursor-blink: cursor-blink 1s step-end infinite;
+  --animate-snow-fall: snow-fall 12s linear infinite;
+  --animate-snow-sway: snow-sway 5s ease-in-out infinite alternate;
+  --animate-snow-spin: snow-spin 8s linear infinite;
+  --animate-modal-in: modal-backdrop-in 1.5s ease forwards;
+  --animate-modal-up: modal-slide-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 
-html {
-  scroll-behavior: smooth;
-}
+  @keyframes char-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  @keyframes cursor-blink {
+    0%,
+    50% {
+      opacity: 1;
+    }
+    51%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes snow-fall {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(116vh);
+    }
+  }
+
+  @keyframes snow-sway {
+    from {
+      transform: translateX(calc(var(--amplitude, 6vw) * -1));
+    }
+    to {
+      transform: translateX(var(--amplitude, 6vw));
+    }
+  }
+
+  @keyframes snow-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes modal-backdrop-in {
+    from {
+      background: rgba(0, 0, 0, 0);
+      backdrop-filter: blur(0);
+    }
+    to {
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(6px);
+    }
+  }
+
+  @keyframes modal-slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(48px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
-body {
-  font-family: 'Segoe UI', Arial, sans-serif;
-  color: var(--text-dark);
-  background: #161616;
-  min-height: 100vh;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply min-h-screen bg-night font-sans text-ink;
+  }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Hide the native cursor while the custom dot cursor is mounted (desktop only). */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+@media (pointer: coarse) {
+  [data-custom-cursor] {
+    display: none;
+  }
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: auto !important;
+  }
 }

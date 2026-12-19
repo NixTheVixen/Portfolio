@@ -1,5 +1,0 @@
-/* Solid dark-grey backdrop — now redundant since body is the same color,
-   kept as a no-op layer in case future sections need an overlay. */
-.hero-backdrop {
-  display: none;
-}
