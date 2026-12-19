@@ -44,6 +44,13 @@ export default function ReelCard({ videoId, videoSrc, poster, views, likes }) {
     return () => v.removeEventListener('loadeddata', tryPlay)
   }, [videoSrc])
 
+  const togglePlay = () => {
+    const v = videoRef.current
+    if (!v) return
+    if (v.paused) v.play().catch(() => {})
+    else v.pause()
+  }
+
   return (
     <div className="group text-left [backface-visibility:hidden]">
       <div className="relative aspect-[9/16] overflow-hidden rounded-[18px] bg-[#1e2433] shadow-[0_18px_40px_-18px_rgba(31,36,48,0.55)] transition-shadow duration-200 group-hover:shadow-[0_26px_50px_-18px_rgba(31,36,48,0.6)]">
@@ -55,7 +62,8 @@ export default function ReelCard({ videoId, videoSrc, poster, views, likes }) {
         />
         {videoId ? (
           <iframe
-            className="pointer-events-none absolute inset-0 h-full w-full border-0 bg-black"
+            className="absolute inset-0 h-full w-full border-0 bg-black"
+            data-cursor="native"
             src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=${videoId}&rel=0`}
             aria-label="Reel video player"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -64,7 +72,9 @@ export default function ReelCard({ videoId, videoSrc, poster, views, likes }) {
         ) : (
           <video
             ref={videoRef}
-            className="pointer-events-none absolute inset-0 h-full w-full bg-black object-cover"
+            onClick={togglePlay}
+            className="absolute inset-0 h-full w-full bg-black object-cover"
+            data-cursor="native"
             src={videoSrc}
             poster={poster}
             muted

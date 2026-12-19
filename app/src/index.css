@@ -128,6 +128,19 @@
   cursor: none !important;
 }
 
+/* Bring the system cursor back over embedded reels (and hide the custom dot).
+   The :has(:hover) rule covers embeds whose pointer events stay inside the frame. */
+.is-over-native [data-cursor="native"],
+.is-over-native [data-cursor="native"] *,
+html.has-custom-cursor:has([data-cursor="native"]:hover) [data-cursor="native"],
+html.has-custom-cursor:has([data-cursor="native"]:hover) [data-cursor="native"] * {
+  cursor: auto !important;
+}
+
+html.has-custom-cursor:has([data-cursor="native"]:hover) [data-custom-cursor] {
+  opacity: 0;
+}
+
 @media (pointer: coarse) {
   [data-custom-cursor] {
     display: none;

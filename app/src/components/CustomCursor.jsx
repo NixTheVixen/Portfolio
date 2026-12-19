@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 
 // Pink dot cursor that follows the pointer (desktop / fine pointers only).
-// Elements opt into states with data-cursor="pink" | "hover";
+// Elements opt into states with data-cursor="pink" | "native" | "hover";
 // links, buttons and [role="button"] get the default hover state.
+// "native" hides the dot and brings back the system cursor (used on reels).
 export default function CustomCursor() {
   const dotRef = useRef(null)
 
@@ -32,11 +33,14 @@ export default function CustomCursor() {
 
     const onOver = (e) => {
       const el = e.target instanceof Element ? e.target : null
-      const pink = Boolean(el?.closest('[data-cursor="pink"]'))
+      const native = Boolean(el?.closest('[data-cursor="native"]'))
+      const pink = !native && Boolean(el?.closest('[data-cursor="pink"]'))
       const hovering =
-        pink || Boolean(el?.closest('a, button, [role="button"], [data-cursor="hover"]'))
+        !native &&
+        (pink || Boolean(el?.closest('a, button, [role="button"], [data-cursor="hover"]')))
       scale = hovering ? 1.35 : 1
-      dot.dataset.state = pink ? 'blue' : hovering ? 'hover' : 'idle'
+      dot.dataset.state = native ? 'hidden' : pink ? 'blue' : hovering ? 'hover' : 'idle'
+      root.classList.toggle('is-over-native', native)
       if (!raf) raf = requestAnimationFrame(apply)
     }
 
@@ -49,7 +53,7 @@ export default function CustomCursor() {
       cancelAnimationFrame(raf)
       window.removeEventListener('mousemove', onMove)
       document.removeEventListener('mouseover', onOver, true)
-      root.classList.remove('has-custom-cursor')
+      root.classList.remove('has-custom-cursor', 'is-over-native')
     }
   }, [])
 
@@ -60,7 +64,7 @@ export default function CustomCursor() {
       data-state="idle"
       aria-hidden="true"
       style={{ transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%)' }}
-      className="pointer-events-none fixed left-0 top-0 z-[10001] h-2.5 w-2.5 rounded-full bg-brand shadow-[0_0_4px_rgba(244,114,160,0.35)] transition-[background,box-shadow,opacity] duration-150 will-change-transform before:absolute before:left-1/2 before:top-1/2 before:h-5 before:w-5 before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-inherit before:opacity-[0.38] before:blur-[1.5px] before:content-[''] data-[state=hover]:shadow-[0_0_6px_rgba(244,114,160,0.55)] data-[state=blue]:bg-brand-blue data-[state=blue]:shadow-[0_0_6px_rgba(125,211,252,0.55)] motion-reduce:transition-none"
+      className="pointer-events-none fixed left-0 top-0 z-[10001] h-2.5 w-2.5 rounded-full bg-brand shadow-[0_0_4px_rgba(244,114,160,0.35)] transition-[background,box-shadow,opacity] duration-150 will-change-transform before:absolute before:left-1/2 before:top-1/2 before:h-5 before:w-5 before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-inherit before:opacity-[0.38] before:blur-[1.5px] before:content-[''] data-[state=hover]:shadow-[0_0_6px_rgba(244,114,160,0.55)] data-[state=blue]:bg-brand-blue data-[state=blue]:shadow-[0_0_6px_rgba(125,211,252,0.55)] data-[state=hidden]:opacity-0 motion-reduce:transition-none"
     />
   )
 }
