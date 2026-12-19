@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Serve assets from the custom domain root in both development and production.
-export default defineConfig({
+// https://vite.dev/config/
+// `base` is applied only for the production build so GitHub Pages serves assets
+// from /Portfolio/ (must match the repo name). Local `npm run dev` stays at root.
+export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: '/',
-})
+  base: command === 'build' ? '/' : '/',
+}))
