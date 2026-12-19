@@ -5,7 +5,7 @@ const panelStyles = {
   panel:
     'relative max-h-[85vh] w-[min(520px,100%)] animate-modal-up overflow-y-auto rounded-[28px] bg-white px-[42px] pb-[38px] pt-11 text-ink shadow-[0_40px_80px_-24px_rgba(31,36,48,0.4),0_12px_30px_-18px_rgba(0,0,0,0.15)] motion-reduce:[animation-duration:0.01ms] max-sm:rounded-[22px] max-sm:px-6 max-sm:pb-[30px] max-sm:pt-9 [&>p+p]:mt-[18px] [&>p]:text-base [&>p]:leading-[1.7] [&>p]:text-muted',
   media:
-    'relative w-auto max-w-[min(1100px,100%)] animate-modal-up overflow-hidden rounded-[18px] shadow-[0_40px_80px_-24px_rgba(0,0,0,0.6)] motion-reduce:[animation-duration:0.01ms]',
+    'relative w-auto max-w-[min(1100px,100%)] animate-modal-up overflow-hidden rounded-[18px] shadow-[0_40px_80px_-24px_rgba(0,0,0,0.6)] motion-reduce:[animation-duration:0.01ms] [&:fullscreen]:flex [&:fullscreen]:h-screen [&:fullscreen]:w-screen [&:fullscreen]:max-w-none [&:fullscreen]:items-center [&:fullscreen]:justify-center [&:fullscreen]:rounded-none [&:fullscreen]:bg-black [&:fullscreen]:shadow-none',
 }
 
 export default function Modal({ open, onClose, children, variant = 'panel', label }) {
