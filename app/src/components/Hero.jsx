@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import profilePhoto from '../assets/profile.png'
+import profilePhoto from '../assets/profile.webp'
+import { scrollToSection } from '../lib/scroll'
 import VideoIcon from './VideoIcon'
 
 const PHRASES = ['Good Vibes.', 'Reliable Content.']
@@ -13,8 +14,28 @@ export default function Hero() {
   const [display, setDisplay] = useState(PHRASES[0])
   const [phraseIdx, setPhraseIdx] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
+  const [reduceMotion, setReduceMotion] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
 
   useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onChange = (e) => {
+      setReduceMotion(e.matches)
+      if (e.matches) {
+        setDisplay(PHRASES[0])
+        setIsDeleting(false)
+        setPhraseIdx(0)
+      }
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
+    if (reduceMotion) return undefined
     const phrase = PHRASES[phraseIdx]
     let timer
 
@@ -40,7 +61,7 @@ export default function Hero() {
     }
 
     return () => clearTimeout(timer)
-  }, [display, isDeleting, phraseIdx])
+  }, [display, isDeleting, phraseIdx, reduceMotion])
 
   const heroRef = useRef(null)
   const sceneRef = useRef(null)
@@ -104,6 +125,11 @@ export default function Hero() {
     }
   }, [])
 
+  const onWorkClick = (e) => {
+    e.preventDefault()
+    scrollToSection('reels')
+  }
+
   return (
     <section
       ref={heroRef}
@@ -120,15 +146,14 @@ export default function Hero() {
       />
 
       <div className="relative z-[2] max-w-[560px] max-lg:max-w-full">
-        <span className="mb-5 inline-block rounded-[20px] bg-brand-light px-4 py-[6px] text-[13px] font-semibold leading-[17px] text-brand max-tiny:text-xs">
+        <span className="mb-5 inline-block rounded-[20px] bg-brand-light px-4 py-[6px] text-[13px] font-semibold leading-[17px] text-brand-deep">
           $5 Thumbnails Available!
         </span>
-        <h1
-          aria-live="polite"
-          aria-atomic="true"
-          className="flex min-h-[1.1em] items-center overflow-hidden whitespace-nowrap text-[56px] font-extrabold leading-[1.1] text-ink max-lg:mx-auto max-lg:justify-center max-sm:text-[clamp(24px,calc(11.85vw_-_13px),40px)]"
-        >
-          <span className="inline-flex flex-nowrap">
+        <h1 className="flex min-h-[1.1em] items-center overflow-hidden whitespace-nowrap text-[56px] font-extrabold leading-[1.1] text-ink max-lg:mx-auto max-lg:justify-center max-sm:text-[clamp(24px,calc(11.85vw_-_13px),40px)]">
+          <span className="sr-only">
+            Nix — video editor and thumbnail designer for Minecraft creators
+          </span>
+          <span aria-hidden="true" className="inline-flex flex-nowrap">
             {display.split('').map((ch, i) => (
               <span
                 key={`${phraseIdx}-${i}-${ch}`}
@@ -150,15 +175,22 @@ export default function Hero() {
           focusing on quality and communication. Let's grow your channel
           together!
         </p>
-        <div className="mt-8 flex items-center gap-6 max-lg:flex-wrap max-lg:justify-center">
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 max-lg:justify-center">
           <a
-            href="https://ytjobs.co/talent/vitrine/588939"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex cursor-pointer items-center gap-2.5 rounded-[14px] bg-dark px-7 py-4 text-[15px] font-semibold leading-[20px] text-white shadow-dark transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_42px_-10px_rgba(31,36,48,0.55)]"
+            href="#reels"
+            onClick={onWorkClick}
+            className="inline-flex cursor-pointer items-center gap-2.5 rounded-[14px] bg-dark px-7 py-4 text-[15px] font-semibold leading-[20px] text-white shadow-dark transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_42px_-10px_rgba(31,36,48,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark"
           >
             <VideoIcon />
             View My Work
+          </a>
+          <a
+            href="https://ytjobs.co/talent/profile/588939?r=618"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-md text-[15px] font-semibold leading-[20px] text-brand-deep underline-offset-4 transition-colors hover:text-[#9d174d] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-deep"
+          >
+            Free edit trial on YTJobs <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
@@ -170,20 +202,19 @@ export default function Hero() {
         >
           <div className="relative flex h-full w-full items-center justify-center rounded-[32px] bg-white p-5 shadow-[0_34px_70px_-24px_rgba(151,116,178,0.5),0_12px_28px_-16px_rgba(0,0,0,0.12)]">
             <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[24px] bg-[linear-gradient(140deg,#ffd7e6_0%,#f6d2ef_30%,#d9d3f3_62%,#bfe0f8_100%)]">
-              <div className="absolute left-[24%] top-[20%] z-[1] h-[60%] w-[52%]">
+              <div
+                className="absolute left-[24%] top-[20%] z-[1] h-[60%] w-[52%] after:pointer-events-none after:absolute after:inset-0 after:bg-cover after:bg-top after:bg-no-repeat after:blur-[4px] after:content-[''] after:[background-image:var(--pfp)] after:[mask-image:linear-gradient(to_bottom,transparent_70%,#000_88%,transparent_100%)]"
+                style={{ '--pfp': `url(${profilePhoto})` }}
+              >
                 <img
                   src={profilePhoto}
                   alt="Nix's Minecraft avatar"
+                  width={640}
+                  height={640}
+                  fetchPriority="high"
+                  decoding="async"
                   draggable="false"
                   className="h-full w-full object-cover object-top [mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)]"
-                />
-                {/* slightly blurred copy blends the bottom cut instead of a crisp line */}
-                <img
-                  src={profilePhoto}
-                  alt=""
-                  aria-hidden="true"
-                  draggable="false"
-                  className="absolute inset-0 h-full w-full object-cover object-top blur-[4px] [mask-image:linear-gradient(to_bottom,transparent_70%,#000_88%,transparent_100%)]"
                 />
               </div>
               <span
@@ -198,7 +229,7 @@ export default function Hero() {
               >
                 🌸
               </span>
-              <div className="absolute bottom-[18px] z-[2] rounded-[20px] bg-white px-[26px] py-[11px] text-base font-bold leading-[21px] text-brand shadow-[0_12px_26px_-8px_rgba(151,116,178,0.5)]">
+              <div className="absolute bottom-[18px] z-[2] rounded-[20px] bg-white px-[26px] py-[11px] text-base font-bold leading-[21px] text-brand-deep shadow-[0_12px_26px_-8px_rgba(151,116,178,0.5)]">
                 @NixTheVixen
               </div>
             </div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // Feather icons (MIT-licensed, royalty-free) — inlined so there are no external deps.
 function EyeIcon() {
@@ -27,14 +27,69 @@ function HeartIcon() {
   )
 }
 
-export default function ReelCard({ videoId, videoSrc, poster, views, likes }) {
+function PlayIcon() {
+  return (
+    <svg className="ml-1 h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8 5v14l11-7z" />
+    </svg>
+  )
+}
+
+export default function ReelCard({
+  videoId,
+  videoSrc,
+  poster,
+  posterWidth,
+  posterHeight,
+  label,
+  views,
+  likes,
+}) {
+  const cardRef = useRef(null)
   const videoRef = useRef(null)
+  const [inView, setInView] = useState(false)
+  const [userPlayed, setUserPlayed] = useState(false)
+  const [reduceMotion, setReduceMotion] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onChange = (e) => setReduceMotion(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  // Below-the-fold media is only mounted once the card reaches the viewport.
+  useEffect(() => {
+    const el = cardRef.current
+    if (!el) return undefined
+    if (typeof IntersectionObserver === 'undefined') {
+      setInView(true)
+      return undefined
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  const shouldLoadMedia = inView && (!reduceMotion || userPlayed)
 
   // Autoplay can be attempted before the browser is ready; retry muted playback
   // as soon as the video has data available.
   useEffect(() => {
     const v = videoRef.current
-    if (!v) return undefined
+    if (!v || !shouldLoadMedia) return undefined
     const tryPlay = () => {
       v.muted = true
       v.play().catch(() => {})
@@ -42,57 +97,80 @@ export default function ReelCard({ videoId, videoSrc, poster, views, likes }) {
     tryPlay()
     v.addEventListener('loadeddata', tryPlay)
     return () => v.removeEventListener('loadeddata', tryPlay)
-  }, [videoSrc])
-
-  const togglePlay = () => {
-    const v = videoRef.current
-    if (!v) return
-    if (v.paused) v.play().catch(() => {})
-    else v.pause()
-  }
+  }, [videoSrc, shouldLoadMedia])
 
   return (
-    <div className="group text-left [backface-visibility:hidden]">
+    <div ref={cardRef} className="group text-left [backface-visibility:hidden]">
       <div className="relative aspect-[9/16] overflow-hidden rounded-[18px] bg-[#1e2433] shadow-[0_18px_40px_-18px_rgba(31,36,48,0.55)] transition-shadow duration-200 group-hover:shadow-[0_26px_50px_-18px_rgba(31,36,48,0.6)]">
         <img
           src={poster}
           alt=""
+          width={posterWidth}
+          height={posterHeight}
+          loading="lazy"
+          decoding="async"
           draggable="false"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        {videoId ? (
-          <iframe
-            className="absolute inset-0 h-full w-full border-0 bg-black"
-            data-cursor="native"
-            src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=${videoId}&rel=0`}
-            aria-label="Reel video player"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
-        ) : (
-          <video
-            ref={videoRef}
-            onClick={togglePlay}
-            className="absolute inset-0 h-full w-full bg-black object-cover"
-            data-cursor="native"
-            src={videoSrc}
-            poster={poster}
-            muted
-            playsInline
-            autoPlay
-            loop
-          />
-        )}
+        {shouldLoadMedia ? (
+          videoId ? (
+            <iframe
+              className="absolute inset-0 h-full w-full border-0 bg-black"
+              data-cursor="native"
+              src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=${videoId}&rel=0`}
+              aria-label={label}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          ) : (
+            <video
+              ref={videoRef}
+              className="absolute inset-0 h-full w-full bg-black object-cover"
+              data-cursor="native"
+              src={videoSrc}
+              poster={poster}
+              width={posterWidth}
+              height={posterHeight}
+              muted
+              playsInline
+              autoPlay
+              loop
+              controls
+              preload="metadata"
+              aria-label={label}
+            />
+          )
+        ) : reduceMotion && inView ? (
+          <button
+            type="button"
+            onClick={() => setUserPlayed(true)}
+            aria-label={`Play ${label}`}
+            className="absolute inset-0 flex cursor-pointer items-center justify-center bg-black/25 transition-colors hover:bg-black/35 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+          >
+            <span
+              aria-hidden="true"
+              className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-dark shadow-lg"
+            >
+              <PlayIcon />
+            </span>
+          </button>
+        ) : null}
       </div>
 
       <div className="mx-auto mt-[18px] flex w-fit flex-col items-end gap-[5px] text-[13px] font-bold leading-[17px] text-white/65">
         <span className="inline-flex items-center gap-[5px]">
-          <EyeIcon />
-          {views}
+          <span className="sr-only">{views} views</span>
+          <span aria-hidden="true" className="inline-flex items-center gap-[5px]">
+            <EyeIcon />
+            {views}
+          </span>
         </span>
         <span className="inline-flex items-center gap-[5px]">
-          <HeartIcon />
-          {likes}
+          <span className="sr-only">{likes} likes</span>
+          <span aria-hidden="true" className="inline-flex items-center gap-[5px]">
+            <HeartIcon />
+            {likes}
+          </span>
         </span>
       </div>
     </div>

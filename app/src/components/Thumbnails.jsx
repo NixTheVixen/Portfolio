@@ -1,11 +1,36 @@
 import { useEffect, useState } from 'react'
 import Modal from './Modal'
-import thumb1 from '../assets/thumb-1.jpg'
-import thumb2 from '../assets/thumb-2.jpg'
-import thumb3 from '../assets/thumb-3.jpg'
-import thumb4 from '../assets/thumb-4.jpg'
+import thumb1Small from '../assets/thumb-1-800.webp'
+import thumb1Large from '../assets/thumb-1-1600.webp'
+import thumb2Small from '../assets/thumb-2-800.webp'
+import thumb2Large from '../assets/thumb-2-1600.webp'
+import thumb3Small from '../assets/thumb-3-800.webp'
+import thumb3Large from '../assets/thumb-3-1600.webp'
+import thumb4Small from '../assets/thumb-4-800.webp'
+import thumb4Large from '../assets/thumb-4-1600.webp'
 
-const thumbnails = [thumb1, thumb2, thumb3, thumb4]
+const thumbnails = [
+  {
+    small: thumb1Small,
+    large: thumb1Large,
+    label: 'Minecraft iron-block contraption thumbnail',
+  },
+  {
+    small: thumb2Small,
+    large: thumb2Large,
+    label: 'Minecraft castle at night thumbnail',
+  },
+  {
+    small: thumb3Small,
+    large: thumb3Large,
+    label: 'Bundle SMP Minecraft thumbnail',
+  },
+  {
+    small: thumb4Small,
+    large: thumb4Large,
+    label: 'Minecraft black hole escape thumbnail',
+  },
+]
 
 function ExpandIcon() {
   return (
@@ -66,6 +91,8 @@ export default function Thumbnails() {
     }
   }
 
+  const activeThumb = active !== null ? thumbnails[active] : null
+
   return (
     <section
       aria-label="Thumbnails"
@@ -75,17 +102,23 @@ export default function Thumbnails() {
         Thumbnails
       </h2>
       <div className="mt-[69px] grid grid-cols-2 gap-7 max-sm:mt-10 max-sm:grid-cols-1 max-sm:gap-5">
-        {thumbnails.map((src, i) => (
+        {thumbnails.map((thumb, i) => (
           <button
-            key={src}
+            key={thumb.large}
             type="button"
             onClick={() => setActive(i)}
-            aria-label={`Enlarge thumbnail ${i + 1}`}
-            className="block cursor-pointer overflow-hidden rounded-[18px]"
+            aria-label={`Open thumbnail ${i + 1} preview: ${thumb.label}`}
+            className="block cursor-pointer overflow-hidden rounded-[18px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-deep"
           >
             <img
-              src={src}
+              src={thumb.large}
+              srcSet={`${thumb.small} 800w, ${thumb.large} 1600w`}
+              sizes="(max-width: 639px) calc(100vw - 56px), (max-width: 1180px) calc(50vw - 70px), 573px"
+              width={1600}
+              height={900}
               alt=""
+              loading="lazy"
+              decoding="async"
               draggable="false"
               className="aspect-[573/323] h-auto w-full rounded-[18px] object-cover transition-transform duration-300 hover:scale-[1.02]"
             />
@@ -94,11 +127,13 @@ export default function Thumbnails() {
       </div>
 
       <Modal open={active !== null} onClose={close} variant="media" label="Thumbnail preview">
-        {active !== null && (
+        {activeThumb && (
           <>
             <img
-              src={thumbnails[active]}
-              alt=""
+              src={activeThumb.large}
+              width={1600}
+              height={900}
+              alt={activeThumb.label}
               draggable="false"
               className={
                 isFullscreen
@@ -110,9 +145,14 @@ export default function Thumbnails() {
               type="button"
               onClick={toggleFullscreen}
               aria-label={isFullscreen ? 'Exit fullscreen' : 'View fullscreen'}
-              className="absolute bottom-3 right-3 z-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border-none bg-brand-light p-0 text-brand transition duration-150 hover:scale-105 hover:bg-[#ffd0e0]"
+              className="group absolute bottom-1 right-1 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-none bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand-deep"
             >
-              {isFullscreen ? <CompressIcon /> : <ExpandIcon />}
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-light text-brand transition duration-150 group-hover:scale-105 group-hover:bg-[#ffd0e0]"
+              >
+                {isFullscreen ? <CompressIcon /> : <ExpandIcon />}
+              </span>
             </button>
           </>
         )}

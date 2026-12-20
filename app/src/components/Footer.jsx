@@ -68,7 +68,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="pink"
-              className="inline-flex h-full cursor-pointer items-center gap-2 px-8 transition-colors duration-150 hover:text-brand max-compact:h-auto max-compact:px-5 max-compact:py-3"
+              className="inline-flex h-full cursor-pointer items-center gap-2 px-8 transition-colors duration-150 hover:text-[#f9a8c4] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#f9a8c4] max-compact:h-auto max-compact:min-h-11 max-compact:px-5 max-compact:py-3"
             >
               <span aria-hidden="true" className="inline-flex h-4 w-4 shrink-0 opacity-90 [&>svg]:h-full [&>svg]:w-full">
                 <Icon />

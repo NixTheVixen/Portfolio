@@ -29,7 +29,7 @@ const ease = cubicBezier(0.45, 0, 0.55, 1)
 
 export function scrollToBezier(targetY, duration = 1800) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.scrollTo(0, targetY)
+    window.scrollTo({ top: targetY, behavior: 'instant' })
     return
   }
   const startY = window.scrollY
@@ -38,8 +38,17 @@ export function scrollToBezier(targetY, duration = 1800) {
   const step = (ts) => {
     if (start === undefined) start = ts
     const progress = Math.min((ts - start) / duration, 1)
-    window.scrollTo(0, startY + distance * ease(progress))
+    window.scrollTo({ top: startY + distance * ease(progress), behavior: 'instant' })
     if (progress < 1) requestAnimationFrame(step)
   }
   requestAnimationFrame(step)
+}
+
+// Smooth-scroll to a section, offset by the sticky navbar height.
+export function scrollToSection(id) {
+  const el = document.getElementById(id)
+  if (!el) return
+  const nav = document.querySelector('nav')
+  const offset = nav ? nav.offsetHeight : 0
+  scrollToBezier(el.getBoundingClientRect().top + window.scrollY - offset)
 }

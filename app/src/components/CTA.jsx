@@ -25,7 +25,7 @@ export default function CTA() {
           href="https://calendly.com/aleycloy/30min"
           target="_blank"
           rel="noopener noreferrer"
-          className="cursor-pointer rounded-[14px] bg-[linear-gradient(135deg,#7dd3fc,#38bdf8)] px-[30px] py-4 text-[15px] font-bold leading-[20px] text-white shadow-[0_14px_30px_-6px_rgba(56,189,248,0.55)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_42px_-8px_rgba(56,189,248,0.6)]"
+          className="cursor-pointer rounded-[14px] bg-[linear-gradient(135deg,#7dd3fc,#38bdf8)] px-[30px] py-4 text-[15px] font-bold leading-[20px] text-dark shadow-[0_14px_30px_-6px_rgba(56,189,248,0.55)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_42px_-8px_rgba(56,189,248,0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark"
         >
           Book a Meeting
         </a>
@@ -34,7 +34,7 @@ export default function CTA() {
           target="_blank"
           rel="noopener noreferrer"
           data-cursor="pink"
-          className="cursor-pointer rounded-[14px] bg-[linear-gradient(135deg,#fb7bab,#f472a0)] px-[30px] py-4 text-[15px] font-bold leading-[20px] text-white shadow-pink transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_42px_-8px_rgba(244,114,160,0.6)]"
+          className="cursor-pointer rounded-[14px] bg-[linear-gradient(135deg,#fb7bab,#f472a0)] px-[30px] py-4 text-[15px] font-bold leading-[20px] text-dark shadow-pink transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_42px_-8px_rgba(244,114,160,0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark"
         >
           Work With Me
         </a>
@@ -47,6 +47,15 @@ export default function CTA() {
           </span>
         ))}
       </div>
+      <p className="relative z-[1] mt-6 text-sm leading-[19px] text-muted">
+        Prefer email?{' '}
+        <a
+          href="mailto:nix@nixthevixen.com"
+          className="font-semibold text-brand-deep underline-offset-4 transition-colors hover:text-[#9d174d] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-deep"
+        >
+          nix@nixthevixen.com
+        </a>
+      </p>
     </section>
   )
 }

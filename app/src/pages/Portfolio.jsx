@@ -13,10 +13,12 @@ export default function Portfolio() {
       <CustomCursor />
       <Snowflakes />
       <Navbar />
-      <Hero />
-      <FeaturedReels />
-      <Thumbnails />
-      <CTA />
+      <main>
+        <Hero />
+        <FeaturedReels />
+        <Thumbnails />
+        <CTA />
+      </main>
       <Footer />
     </>
   )
