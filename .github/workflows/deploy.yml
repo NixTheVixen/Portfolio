@@ -24,11 +24,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
           cache-dependency-path: app/package-lock.json
       - run: npm ci
       - run: npm run build
+        env:
+          # Public YouTube Data API key injected at build time for live reel counts
+          # (restrict it by HTTP referrer to localhost:5173 + https://nixthevixen.art/*).
+          VITE_YT_API_KEY: ${{ secrets.VITE_YT_API_KEY }}
       # SPA deep-link fallback: Pages serves 404.html for unknown paths.
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3

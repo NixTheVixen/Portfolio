@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Modal from './Modal'
+import { assetUrl } from '../lib/asset'
 import thumb1Small from '../assets/thumb-1-800.webp'
 import thumb1Large from '../assets/thumb-1-1600.webp'
 import thumb2Small from '../assets/thumb-2-800.webp'
@@ -9,26 +10,27 @@ import thumb3Large from '../assets/thumb-3-1600.webp'
 import thumb4Small from '../assets/thumb-4-800.webp'
 import thumb4Large from '../assets/thumb-4-1600.webp'
 
+// Alt texts describe each thumbnail; there are no visible titles/captions.
 const thumbnails = [
   {
-    small: thumb1Small,
-    large: thumb1Large,
-    label: 'Minecraft iron-block contraption thumbnail',
+    small: assetUrl(thumb1Small),
+    large: assetUrl(thumb1Large),
+    alt: 'Minecraft thumbnail: a character with hard highlights and a soft inner glow stands before Warped Planks on the left, while on the right a creeper farm is showcased behind two GUIs — one full of stacks of iron blocks and ingots, and the other holding stacks of gunpowder and string.',
   },
   {
-    small: thumb2Small,
-    large: thumb2Large,
-    label: 'Minecraft castle at night thumbnail',
+    small: assetUrl(thumb2Small),
+    large: assetUrl(thumb2Large),
+    alt: 'Minecraft thumbnail: a character on the left with hard highlights, a soft inner glow, and a sparkling sword in hand; in the center, a house with highlighted roofing and god rays sits beneath a full moon partly covered by clouds, with a flock of bats flying behind.',
   },
   {
-    small: thumb3Small,
-    large: thumb3Large,
-    label: 'Bundle SMP Minecraft thumbnail',
+    small: assetUrl(thumb3Small),
+    large: assetUrl(thumb3Large),
+    alt: "Minecraft thumbnail: a character on the left with hard highlights and a soft inner glow reaches for a floating pink bundle with highlights, sparkles, and yellow radial beams behind it; in the background, mountains surround a Netherite-armored character raising a spear, two villager heads sit at bottom right, and red text reads 'BUNDLE SMP'.",
   },
   {
-    small: thumb4Small,
-    large: thumb4Large,
-    label: 'Minecraft black hole escape thumbnail',
+    small: assetUrl(thumb4Small),
+    large: assetUrl(thumb4Large),
+    alt: 'Minecraft thumbnail: a wide-eyed character in the center-left with yellow hard highlights and a soft inner glow, motion streaks trailing right, is pulled toward a black hole with a yellow event horizon that swirls the background along with a pig and three dirt blocks.',
   },
 ]
 
@@ -107,7 +109,6 @@ export default function Thumbnails() {
             key={thumb.large}
             type="button"
             onClick={() => setActive(i)}
-            aria-label={`Open thumbnail ${i + 1} preview: ${thumb.label}`}
             className="block cursor-pointer overflow-hidden rounded-[18px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-deep"
           >
             <img
@@ -116,7 +117,7 @@ export default function Thumbnails() {
               sizes="(max-width: 639px) calc(100vw - 56px), (max-width: 1180px) calc(50vw - 70px), 573px"
               width={1600}
               height={900}
-              alt=""
+              alt={thumb.alt}
               loading="lazy"
               decoding="async"
               draggable="false"
@@ -133,7 +134,7 @@ export default function Thumbnails() {
               src={activeThumb.large}
               width={1600}
               height={900}
-              alt={activeThumb.label}
+              alt={activeThumb.alt}
               draggable="false"
               className={
                 isFullscreen

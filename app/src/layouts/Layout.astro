@@ -1,0 +1,168 @@
+---
+import '../index.css'
+import { allFaqs } from '../data/faqs.js'
+import {
+  DISCORD_URL,
+  EMAIL,
+  GA4_ID,
+  GTM_ID,
+  INSTAGRAM_URL,
+  SITE_URL,
+  YOUTUBE_URL,
+  YTJOBS_URL,
+} from '../data/site.js'
+
+const title = 'Nix — Minecraft Video Editor & Thumbnail Designer'
+const description =
+  'Nix (NixTheVixen) is a Minecraft video editor and thumbnail designer. Minecraft thumbnails from $5 and Shorts/Reels editing from $15 — 48-hour thumbnail turnaround, 2 revision rounds, English & Spanish.'
+const ogDescription =
+  'Minecraft thumbnails from $5 and Shorts/Reels editing from $15. Hook-first edits and clickable thumbnails for Minecraft creators — English & Spanish.'
+const ogImage = `${SITE_URL}og-image.png`
+
+const graph = [
+  {
+    '@type': 'ProfessionalService',
+    '@id': `${SITE_URL}#service`,
+    name: 'NixTheVixen',
+    alternateName: 'Nix (NixTheVixen)',
+    url: SITE_URL,
+    image: ogImage,
+    description:
+      'Minecraft video editing and thumbnail design: high-retention Shorts, Reels, and clickable thumbnails for Minecraft creators.',
+    email: EMAIL,
+    priceRange: 'From $5',
+    areaServed: 'Worldwide',
+    founder: {
+      '@type': 'Person',
+      name: 'Nix',
+      alternateName: 'NixTheVixen',
+      jobTitle: 'Minecraft Video Editor & Thumbnail Designer',
+      sameAs: [YOUTUBE_URL, INSTAGRAM_URL],
+    },
+    sameAs: [YOUTUBE_URL, INSTAGRAM_URL, 'https://ytjobs.co/talent/profile/588939'],
+    makesOffer: [
+      {
+        '@type': 'Offer',
+        name: 'Minecraft Thumbnail Design',
+        description:
+          'Custom Minecraft thumbnail delivered as a 3840×2160 PNG and 1280×720 JPG, with a 48-hour turnaround, 2 revision rounds, and A/B variation available for +$5.',
+        price: '5',
+        priceCurrency: 'USD',
+      },
+      {
+        '@type': 'Offer',
+        name: 'Minecraft Shorts & Reels Editing',
+        description:
+          '$15 per reel up to 60 seconds (+$5 per extra 30 seconds). Includes hook-focused cuts and pacing, captions/subtitles, motion graphics and zoom-ins, sound design and SFX, music selection, color correction and audio cleanup, 9:16 vertical export, 2–3 day turnaround, and 2 revision rounds. English and Spanish.',
+        price: '15',
+        priceCurrency: 'USD',
+      },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${SITE_URL}#faq`,
+    mainEntity: allFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Nix" />
+    <meta name="theme-color" content="#161616" />
+    <link rel="canonical" href={SITE_URL} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NixTheVixen" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:url" content={SITE_URL} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NixTheVixen — Minecraft video editor and thumbnail designer" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+
+    <!-- Google Analytics 4 -->
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}></script>
+    <script is:inline define:vars={{ GA4_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA4_ID);
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script is:inline define:vars={{ GTM_ID }}>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l !== 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', GTM_ID);
+    </script>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+        title="Google Tag Manager"
+      ></iframe>
+    </noscript>
+
+    <div id="root">
+      <slot />
+    </div>
+
+    <noscript>
+      <main
+        style="max-width: 42rem; margin: 0 auto; padding: 4rem 1.5rem; color: #fff; background: #161616; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6"
+      >
+        <h1 style="font-size: 2rem; font-weight: 800; margin: 0 0 0.5rem">
+          Nix — Minecraft Video Editor &amp; Thumbnail Designer
+        </h1>
+        <p style="color: #d4d4d8; margin: 0 0 1rem">
+          I help Minecraft creators grow with hook-first Shorts, Reels, and clickable
+          thumbnails — in English and Spanish. Thumbnails are $5 (48-hour turnaround,
+          2 revision rounds); Shorts/Reels editing is $15 per reel up to 60 seconds
+          (+$5 per extra 30 seconds, 2–3 day turnaround, 2 revision rounds).
+        </p>
+        <p style="color: #d4d4d8; margin: 0 0 0.5rem">
+          Enable JavaScript to view the portfolio, or reach me directly:
+        </p>
+        <ul style="padding-left: 1.25rem; margin: 0">
+          <li><a style="color: #7dd3fc" href={YTJOBS_URL}>Hire me on YTJobs</a></li>
+          <li><a style="color: #7dd3fc" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          <li><a style="color: #7dd3fc" href={DISCORD_URL}>Discord — @nixthevixen</a></li>
+          <li><a style="color: #7dd3fc" href={INSTAGRAM_URL}>Instagram — @nix.the.vixen</a></li>
+          <li><a style="color: #7dd3fc" href={YOUTUBE_URL}>YouTube — @NixTheVix</a></li>
+        </ul>
+      </main>
+    </noscript>
+  </body>
+</html>

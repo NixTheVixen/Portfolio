@@ -2,6 +2,7 @@ import { useState } from 'react'
 import PawIcon from './PawIcon'
 import Modal from './Modal'
 import { scrollToSection } from '../lib/scroll'
+import { trackEvent } from '../lib/analytics'
 
 const links = [
   { label: 'Work', type: 'scroll' },
@@ -16,6 +17,7 @@ export default function Navbar() {
 
   const onWorkClick = (e) => {
     e.preventDefault()
+    trackEvent('work_scroll', { location: 'navbar' })
     scrollToSection('reels')
   }
 
@@ -68,6 +70,7 @@ export default function Navbar() {
           target="_blank"
           rel="noopener noreferrer"
           data-cursor="pink"
+          onClick={() => trackEvent('ytjobs_click', { location: 'navbar' })}
           className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[30px] bg-[linear-gradient(135deg,#fb7bab,#f472a0)] px-6 py-[11px] text-base font-semibold leading-[21px] text-dark shadow-pink transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-6px_rgba(244,114,160,0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-deep max-md:min-h-11 max-md:px-4 max-md:py-[9px] max-md:text-sm max-mobile:px-2.5 max-mobile:py-[7px] max-mobile:text-[12.5px] max-micro:px-2 max-micro:text-xs"
         >
           Hire Me

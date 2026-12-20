@@ -1,30 +1,34 @@
-import { useMemo } from 'react'
+import { useEffect, useState } from 'react'
 
 const FLAKE_COUNT = 24
 const MOBILE_FLAKE_COUNT = 10 // fewer on phones to stay smooth on older devices
 const GLYPHS = ['❄', '❅', '❆']
 
-// Full-viewport overlay of drifting snowflakes. Three nested layers keep each
-// motion on its own axis: steady vertical fall → horizontal pendulum sway →
-// slow glyph tumble.
+function makeFlakes() {
+  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768
+  const count = isMobile ? MOBILE_FLAKE_COUNT : FLAKE_COUNT
+  return Array.from({ length: count }, (_, id) => ({
+    id,
+    glyph: GLYPHS[id % GLYPHS.length],
+    left: Math.random() * 100, // start position across the viewport (vw)
+    size: 10 + Math.random() * 14, // px
+    fall: 10 + Math.random() * 10, // descent duration (s)
+    fallDelay: -Math.random() * 20, // negative -> already mid-fall on load
+    sway: 3.5 + Math.random() * 4, // horizontal sway period (s)
+    swayDelay: -Math.random() * 8, // phase offset so flakes aren't in sync
+    amplitude: 4 + Math.random() * 7, // sway distance to each side (vw)
+    spin: 6 + Math.random() * 8, // rotation duration (s)
+    opacity: 0.55 + Math.random() * 0.45,
+  }))
+}
+
+// Full-viewport overlay of drifting snowflakes. Flakes are generated after
+// mount so server-rendered HTML and the client's first render match.
 export default function Snowflakes() {
-  // Randomized once on mount so each flake drifts down its own path.
-  const flakes = useMemo(() => {
-    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768
-    const count = isMobile ? MOBILE_FLAKE_COUNT : FLAKE_COUNT
-    return Array.from({ length: count }, (_, id) => ({
-      id,
-      glyph: GLYPHS[id % GLYPHS.length],
-      left: Math.random() * 100, // start position across the viewport (vw)
-      size: 10 + Math.random() * 14, // px
-      fall: 10 + Math.random() * 10, // descent duration (s)
-      fallDelay: -Math.random() * 20, // negative → already mid-fall on load
-      sway: 3.5 + Math.random() * 4, // horizontal sway period (s)
-      swayDelay: -Math.random() * 8, // phase offset so flakes aren't in sync
-      amplitude: 4 + Math.random() * 7, // sway distance to each side (vw)
-      spin: 6 + Math.random() * 8, // rotation duration (s)
-      opacity: 0.55 + Math.random() * 0.45,
-    }))
+  const [flakes, setFlakes] = useState([])
+
+  useEffect(() => {
+    setFlakes(makeFlakes())
   }, [])
 
   return (

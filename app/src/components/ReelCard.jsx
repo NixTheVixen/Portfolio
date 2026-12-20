@@ -41,7 +41,7 @@ export default function ReelCard({
   poster,
   posterWidth,
   posterHeight,
-  label,
+  alt,
   views,
   likes,
 }) {
@@ -84,6 +84,7 @@ export default function ReelCard({
   }, [])
 
   const shouldLoadMedia = inView && (!reduceMotion || userPlayed)
+  const showPlayButton = !shouldLoadMedia && reduceMotion && inView
 
   // Autoplay can be attempted before the browser is ready; retry muted playback
   // as soon as the video has data available.
@@ -104,7 +105,7 @@ export default function ReelCard({
       <div className="relative aspect-[9/16] overflow-hidden rounded-[18px] bg-[#1e2433] shadow-[0_18px_40px_-18px_rgba(31,36,48,0.55)] transition-shadow duration-200 group-hover:shadow-[0_26px_50px_-18px_rgba(31,36,48,0.6)]">
         <img
           src={poster}
-          alt=""
+          alt={showPlayButton || shouldLoadMedia ? '' : alt}
           width={posterWidth}
           height={posterHeight}
           loading="lazy"
@@ -118,7 +119,7 @@ export default function ReelCard({
               className="absolute inset-0 h-full w-full border-0 bg-black"
               data-cursor="native"
               src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=${videoId}&rel=0`}
-              aria-label={label}
+              aria-label={`Video: ${alt}`}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
@@ -137,14 +138,14 @@ export default function ReelCard({
               loop
               controls
               preload="metadata"
-              aria-label={label}
+              aria-label={`Video: ${alt}`}
             />
           )
-        ) : reduceMotion && inView ? (
+        ) : showPlayButton ? (
           <button
             type="button"
             onClick={() => setUserPlayed(true)}
-            aria-label={`Play ${label}`}
+            aria-label={`Play video: ${alt}`}
             className="absolute inset-0 flex cursor-pointer items-center justify-center bg-black/25 transition-colors hover:bg-black/35 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
           >
             <span

@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import profilePhoto from '../assets/profile.webp'
+import { assetUrl } from '../lib/asset'
 import { scrollToSection } from '../lib/scroll'
+import { trackEvent } from '../lib/analytics'
 import VideoIcon from './VideoIcon'
 
 const PHRASES = ['Good Vibes.', 'Reliable Content.']
 const TYPE_SPEED = 110
 const DELETE_SPEED = 55
 const PAUSE_MS = 2600
+const profileSrc = assetUrl(profilePhoto)
 
 export default function Hero() {
-  // Start with the full headline from the design so first paint matches it;
-  // then cycle to the second phrase after a pause.
+  // Small animated kicker above the keyword H1. Starts with the full phrase so
+  // first paint matches the design; cycles to the second phrase after a pause.
   const [display, setDisplay] = useState(PHRASES[0])
   const [phraseIdx, setPhraseIdx] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
@@ -127,7 +130,14 @@ export default function Hero() {
 
   const onWorkClick = (e) => {
     e.preventDefault()
+    trackEvent('work_scroll', { location: 'hero' })
     scrollToSection('reels')
+  }
+
+  const onServicesClick = (e) => {
+    e.preventDefault()
+    trackEvent('services_scroll', { location: 'hero' })
+    scrollToSection('services')
   }
 
   return (
@@ -146,14 +156,15 @@ export default function Hero() {
       />
 
       <div className="relative z-[2] max-w-[560px] max-lg:max-w-full">
-        <span className="mb-5 inline-block rounded-[20px] bg-brand-light px-4 py-[6px] text-[13px] font-semibold leading-[17px] text-brand-deep">
+        <span className="mb-4 inline-block rounded-[20px] bg-brand-light px-4 py-[6px] text-[13px] font-semibold leading-[17px] text-brand-deep">
           $5 Thumbnails Available!
         </span>
-        <h1 className="flex min-h-[1.1em] items-center overflow-hidden whitespace-nowrap text-[56px] font-extrabold leading-[1.1] text-ink max-lg:mx-auto max-lg:justify-center max-sm:text-[clamp(24px,calc(11.85vw_-_13px),40px)]">
-          <span className="sr-only">
-            Nix — video editor and thumbnail designer for Minecraft creators
-          </span>
-          <span aria-hidden="true" className="inline-flex flex-nowrap">
+
+        <div
+          aria-hidden="true"
+          className="flex min-h-[22px] items-center text-[15px] font-semibold leading-tight text-brand-deep max-lg:justify-center"
+        >
+          <span className="inline-flex flex-nowrap">
             {display.split('').map((ch, i) => (
               <span
                 key={`${phraseIdx}-${i}-${ch}`}
@@ -164,17 +175,19 @@ export default function Hero() {
               </span>
             ))}
           </span>
-          <span
-            aria-hidden="true"
-            className="ml-1 inline-block h-[1em] w-[3px] shrink-0 animate-cursor-blink rounded-[2px] bg-brand align-middle motion-reduce:animate-none"
-          />
+          <span className="ml-1 inline-block h-[1.1em] w-[2px] shrink-0 animate-cursor-blink rounded-[1px] bg-brand-deep align-middle motion-reduce:animate-none" />
+        </div>
+
+        <h1 className="mt-2 text-[44px] font-extrabold leading-[1.12] text-ink max-sm:text-[clamp(28px,8.6vw,36px)]">
+          Minecraft Video Editor <span className="block">&amp; Thumbnail Designer</span>
         </h1>
-        <p className="mx-auto mt-[25px] max-w-[480px] text-[17px] leading-[1.6] text-muted max-sm:text-base">
-          Hi, I'm Nix! Video editor and thumbnail designer. I specialize in turning
-          your videos and ideas into high-retention reels and clickable thumbnails,
-          focusing on quality and communication. Let's grow your channel
-          together!
+
+        <p className="mx-auto mt-5 max-w-[480px] text-[17px] leading-[1.6] text-muted max-sm:text-base">
+          Hi, I'm Nix! I'm a Minecraft video editor and thumbnail designer. I turn
+          your videos and ideas into high-retention Shorts, Reels, and clickable
+          thumbnails — in English and Spanish. Let's grow your channel together!
         </p>
+
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 max-lg:justify-center">
           <a
             href="#reels"
@@ -185,12 +198,11 @@ export default function Hero() {
             View My Work
           </a>
           <a
-            href="https://ytjobs.co/talent/profile/588939?r=618"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#services"
+            onClick={onServicesClick}
             className="inline-flex items-center gap-1.5 rounded-md text-[15px] font-semibold leading-[20px] text-brand-deep underline-offset-4 transition-colors hover:text-[#9d174d] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-deep"
           >
-            Free edit trial on YTJobs <span aria-hidden="true">→</span>
+            Services &amp; pricing <span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>
@@ -204,10 +216,10 @@ export default function Hero() {
             <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[24px] bg-[linear-gradient(140deg,#ffd7e6_0%,#f6d2ef_30%,#d9d3f3_62%,#bfe0f8_100%)]">
               <div
                 className="absolute left-[24%] top-[20%] z-[1] h-[60%] w-[52%] after:pointer-events-none after:absolute after:inset-0 after:bg-cover after:bg-top after:bg-no-repeat after:blur-[4px] after:content-[''] after:[background-image:var(--pfp)] after:[mask-image:linear-gradient(to_bottom,transparent_70%,#000_88%,transparent_100%)]"
-                style={{ '--pfp': `url(${profilePhoto})` }}
+                style={{ '--pfp': `url(${profileSrc})` }}
               >
                 <img
-                  src={profilePhoto}
+                  src={profileSrc}
                   alt="Nix's Minecraft avatar"
                   width={640}
                   height={640}

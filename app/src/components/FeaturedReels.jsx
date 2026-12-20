@@ -1,41 +1,77 @@
+import { useEffect, useState } from 'react'
 import ReelCard from './ReelCard'
+import { fetchYouTubeStats } from '../lib/youtubeStats'
+import { assetUrl } from '../lib/asset'
 import reel1Poster from '../assets/reel-1.webp'
 import reel2Poster from '../assets/reel-2.webp'
 import reel3Poster from '../assets/reel-3.webp'
 import reel2Video from '../assets/reel2.mp4'
 
-// View and like counts are maintained manually.
+const API_KEY = import.meta.env.VITE_YT_API_KEY
+const REFRESH_MS = 5 * 60 * 1000 // re-poll every 5 minutes while the page is open
+
+// Fallback counts shown when the YouTube API key is unavailable or blocked.
+// Reel 2 is not on YouTube and is always manual.
 const reels = [
   {
     videoId: 'sbDRAsFKRms',
-    poster: reel1Poster,
+    poster: assetUrl(reel1Poster),
     posterWidth: 741,
     posterHeight: 1318,
-    label: 'Minecraft short reel 1',
+    alt: 'Tutorial-style Minecraft YouTube Short showing a giant custom tree build.',
     views: '46.7K',
     likes: '1.2K',
   },
   {
-    videoSrc: reel2Video,
-    poster: reel2Poster,
+    videoSrc: assetUrl(reel2Video),
+    poster: assetUrl(reel2Poster),
     posterWidth: 720,
     posterHeight: 1280,
-    label: 'Minecraft meme reel 2',
-    views: '656K',
-    likes: '34K',
+    alt: 'Relatable Minecraft meme reel made with the Create: Estrogen Mod — hook-driven clips and on-screen comments about trans girls, uploaded to Instagram.',
+    views: '650K+',
+    likes: '34K+',
   },
   {
     videoId: 'p0nJ6_oWiI4',
-    poster: reel3Poster,
+    poster: assetUrl(reel3Poster),
     posterWidth: 741,
     posterHeight: 1318,
-    label: 'Minecraft short reel 3',
+    alt: 'Tutorial-style Minecraft YouTube Short featuring a 9×9 puzzle build.',
     views: '18K',
     likes: '1.1K',
   },
 ]
 
+// Live YouTube view/like counts keyed by video id. Re-polls periodically.
+function useYouTubeStats(ids) {
+  const [stats, setStats] = useState({})
+  const key = ids.join(',')
+  useEffect(() => {
+    const list = key ? key.split(',') : []
+    if (!API_KEY || list.length === 0) return undefined
+    let active = true
+    const load = () =>
+      fetchYouTubeStats(list, API_KEY)
+        .then((data) => {
+          if (active) setStats(data)
+        })
+        .catch(() => {
+          /* keep fallback counts if the API is blocked or offline */
+        })
+    load()
+    const timer = setInterval(load, REFRESH_MS)
+    return () => {
+      active = false
+      clearInterval(timer)
+    }
+  }, [key])
+  return stats
+}
+
 export default function FeaturedReels() {
+  const statsIds = reels.map((r) => r.videoId).filter(Boolean)
+  const liveStats = useYouTubeStats(statsIds)
+
   return (
     <section
       id="reels"
@@ -46,9 +82,17 @@ export default function FeaturedReels() {
         Reels
       </h2>
       <div className="mt-14 grid grid-cols-3 gap-[30px] max-lg:mx-auto max-lg:max-w-[360px] max-lg:grid-cols-1 max-sm:mt-10 max-sm:max-w-[340px]">
-        {reels.map((reel) => (
-          <ReelCard key={reel.videoId ?? reel.videoSrc} {...reel} />
-        ))}
+        {reels.map((reel) => {
+          const live = reel.videoId ? liveStats[reel.videoId] : undefined
+          return (
+            <ReelCard
+              key={reel.videoId ?? reel.videoSrc}
+              {...reel}
+              views={live?.views ?? reel.views}
+              likes={live?.likes ?? reel.likes}
+            />
+          )
+        })}
       </div>
     </section>
   )
