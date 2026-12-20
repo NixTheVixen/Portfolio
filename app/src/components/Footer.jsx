@@ -46,7 +46,7 @@ const socials = [
   { label: 'Twitter', url: 'https://x.com/NixTheVix', Icon: TwitterIcon },
   { label: 'Discord', url: 'https://discord.com/users/1047824702019747890', Icon: DiscordIcon },
   { label: 'YouTube', url: 'https://www.youtube.com/@NixTheVix', Icon: YouTubeIcon },
-  { label: 'Instagram', url: 'https://www.instagram.com/nixthevix_/', Icon: InstagramIcon },
+  { label: 'Instagram', url: 'https://www.instagram.com/nix.the.vixen/', Icon: InstagramIcon },
 ]
 
 export default function Footer() {
