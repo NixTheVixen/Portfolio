@@ -46,7 +46,7 @@ The dev server listens on all interfaces, so other devices on the same network /
   - `CTA.jsx` — call-to-action with **Contact Me** modal (YTJobs, Email, Discord, Instagram handles + links) and Work With Me → YTJobs
   - `Footer.jsx` + `SocialIcons.jsx` — Discord, YouTube, Instagram links (no X/Twitter)
   - `Modal.jsx` — focus-trapped, labelled dialog (panel and media variants, 44px hit-area buttons)
-  - `Snowflakes.jsx`, `CustomCursor.jsx` — ambient effects (disabled/reduced for motion and touch preferences)
+  - `CustomCursor.jsx` — ambient cursor effect (disabled for touch devices)
   - `PawIcon.jsx`, `VideoIcon.jsx` — inline SVG icons
 - `src/data/site.js` — site URLs, contact handles, analytics IDs
 - `src/data/faqs.js` — FAQ content shared by the FAQ accordions and FAQPage JSON-LD
@@ -59,5 +59,5 @@ The dev server listens on all interfaces, so other devices on the same network /
 
 - `npm run build` outputs a fully static `dist/` with the page content, links, services, FAQs and metadata in the HTML before JavaScript runs.
 - Below-the-fold reel media is lazy: iframes/MP4 only mount when their card reaches the viewport; the MP4 has no audio track.
-- `prefers-reduced-motion` disables snow, the typing kicker, 3D tilt, and reel autoplay (posters show a Play button instead).
+- `prefers-reduced-motion` disables the typing kicker, 3D tilt, and reel autoplay (posters show a Play button instead).
 - Alt texts for the reels and thumbnails are descriptive; there are no visible captions/titles on the gallery.

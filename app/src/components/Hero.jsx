@@ -182,7 +182,7 @@ export default function Hero() {
           Minecraft Thumbnail Maker for Creators Who Want Clicks
         </h1>
 
-        <p className="mx-auto mt-5 max-w-[480px] text-[17px] leading-[1.6] text-muted max-sm:text-base">
+        <p className="mt-5 max-w-[480px] text-[17px] leading-[1.6] text-muted max-lg:mx-auto max-sm:text-base">
           Hi, I'm Nix — a Minecraft thumbnail maker and video editor who turns
           your videos and ideas into high-retention Shorts, Reels, and custom
           Minecraft thumbnails that earn clicks. With a focus on quality and clear

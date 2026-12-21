@@ -6,14 +6,12 @@ import Services from './Services'
 import FAQ from './FAQ'
 import CTA from './CTA'
 import Footer from './Footer'
-import Snowflakes from './Snowflakes'
 import CustomCursor from './CustomCursor'
 
 export default function Portfolio() {
   return (
     <>
       <CustomCursor />
-      <Snowflakes />
       <Navbar />
       <main>
         <Hero />

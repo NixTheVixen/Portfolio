@@ -29,9 +29,6 @@
 
   --animate-char-in: char-in 0.18s ease forwards;
   --animate-cursor-blink: cursor-blink 1s step-end infinite;
-  --animate-snow-fall: snow-fall 12s linear infinite;
-  --animate-snow-sway: snow-sway 5s ease-in-out infinite alternate;
-  --animate-snow-spin: snow-spin 8s linear infinite;
   --animate-modal-in: modal-backdrop-in 1.5s ease forwards;
   --animate-modal-up: modal-slide-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 
@@ -54,33 +51,6 @@
     51%,
     100% {
       opacity: 0;
-    }
-  }
-
-  @keyframes snow-fall {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(116vh);
-    }
-  }
-
-  @keyframes snow-sway {
-    from {
-      transform: translateX(calc(var(--amplitude, 6vw) * -1));
-    }
-    to {
-      transform: translateX(var(--amplitude, 6vw));
-    }
-  }
-
-  @keyframes snow-spin {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
     }
   }
 
