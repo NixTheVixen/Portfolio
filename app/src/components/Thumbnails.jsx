@@ -103,7 +103,10 @@ export default function Thumbnails() {
       <h2 className="text-[38px] font-extrabold leading-[1.34] text-white max-sm:text-[30px]">
         Thumbnails
       </h2>
-      <div className="mt-[69px] grid grid-cols-2 gap-7 max-sm:mt-10 max-sm:grid-cols-1 max-sm:gap-5">
+      <p className="mx-auto mt-3 max-w-[560px] text-base leading-[1.5] text-white/65">
+        Click-worthy designs for Minecraft YouTube thumbnails—made to stand out in a crowded feed.
+      </p>
+      <div className="mt-12 grid grid-cols-2 gap-7 max-sm:mt-10 max-sm:grid-cols-1 max-sm:gap-5">
         {thumbnails.map((thumb, i) => (
           <button
             key={thumb.large}

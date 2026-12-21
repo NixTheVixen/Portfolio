@@ -37,7 +37,7 @@ The dev server listens on all interfaces, so other devices on the same network /
 - `src/components/`
   - `Portfolio.jsx` — root client island assembling the page inside `<main>`
   - `Navbar.jsx` — sticky nav + logo + Hire Me + keyboard-accessible Process/About dialogs
-  - `Hero.jsx` — keyword H1 ("Minecraft Video Editor & Thumbnail Designer") with the animated phrase as a small kicker above it; 3D profile card
+  - `Hero.jsx` — keyword H1 ("Minecraft Thumbnail Maker for Creators Who Want Clicks") with the animated phrase as a small kicker above it; 3D profile card
   - `FeaturedReels.jsx` — reels data (manual + live YouTube counts) and section
   - `ReelCard.jsx` — 9:16 reel card; media mounts when scrolled into view and autoplays muted; posters + Play button under reduced motion
   - `Thumbnails.jsx` — clickable 2×2 thumbnail gallery with lightbox + fullscreen preview; descriptions live in `alt` only (no visible titles)

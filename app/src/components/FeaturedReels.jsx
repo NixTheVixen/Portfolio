@@ -81,7 +81,10 @@ export default function FeaturedReels() {
       <h2 className="text-[38px] font-extrabold leading-[1.34] text-white max-sm:text-[30px]">
         Reels
       </h2>
-      <div className="mt-14 grid grid-cols-3 gap-[30px] max-lg:mx-auto max-lg:max-w-[360px] max-lg:grid-cols-1 max-sm:mt-10 max-sm:max-w-[340px]">
+      <p className="mx-auto mt-3 max-w-[560px] text-base leading-[1.5] text-white/65">
+        Short-form Minecraft edits built to hold attention from the first frame.
+      </p>
+      <div className="mt-12 grid grid-cols-3 gap-[30px] max-lg:mx-auto max-lg:max-w-[360px] max-lg:grid-cols-1 max-sm:mt-10 max-sm:max-w-[340px]">
         {reels.map((reel) => {
           const live = reel.videoId ? liveStats[reel.videoId] : undefined
           return (

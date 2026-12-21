@@ -157,7 +157,7 @@ export default function Hero() {
 
       <div className="relative z-[2] max-w-[560px] max-lg:max-w-full">
         <span className="mb-4 inline-block rounded-[20px] bg-brand-light px-4 py-[6px] text-[13px] font-semibold leading-[17px] text-brand-deep">
-          $5 Thumbnails Available!
+          Minecraft Thumbnails from $5
         </span>
 
         <div
@@ -179,13 +179,16 @@ export default function Hero() {
         </div>
 
         <h1 className="mt-2 text-[44px] font-extrabold leading-[1.12] text-ink max-sm:text-[clamp(28px,8.6vw,36px)]">
-          Minecraft Video Editor <span className="block">&amp; Thumbnail Designer</span>
+          Minecraft Thumbnail Maker for Creators Who Want Clicks
         </h1>
 
         <p className="mx-auto mt-5 max-w-[480px] text-[17px] leading-[1.6] text-muted max-sm:text-base">
-          Hi, I'm Nix! I'm a Minecraft video editor and thumbnail designer. I turn
-          your videos and ideas into high-retention Shorts, Reels, and clickable
-          thumbnails — in English and Spanish. Let's grow your channel together!
+          Hi, I'm Nix — a Minecraft thumbnail maker and video editor who turns
+          your videos and ideas into high-retention Shorts, Reels, and custom
+          Minecraft thumbnails that earn clicks. With a focus on quality and clear
+          communication, I help creators pair every video with visuals that fit
+          their channel and stand out in crowded feeds — in English and Spanish.
+          Let's grow your channel together!
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 max-lg:justify-center">

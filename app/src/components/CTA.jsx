@@ -69,7 +69,8 @@ export default function CTA() {
       </h2>
       <p className="relative z-[1] mt-4 text-base leading-[21px] text-muted">
         Let's grow your Minecraft channel — commission me through YTJobs or reach
-        out through any of my contact methods.
+        out through any contact method to talk about custom Minecraft thumbnails
+        and reels built for your channel.
       </p>
       <div className="relative z-[1] mt-9 flex justify-center gap-[18px] max-sm:flex-wrap">
         <button

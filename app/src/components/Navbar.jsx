@@ -77,36 +77,39 @@ export default function Navbar() {
         </a>
       </div>
 
-      <Modal open={openModal === 'about'} onClose={close} title="About">
+      <Modal
+        open={openModal === 'about'}
+        onClose={close}
+        title="Meet Nix — Minecraft Thumbnail Designer & Video Editor"
+      >
         <p>
           I started editing videos years ago just for fun, not really knowing
-          how important of a skill that was. Nowadays, I'm beginning to look at
-          editing as a very viable job opportunity.
+          how important that skill would become. Nowadays, I'm turning that
+          passion into a viable career, one edit and thumbnail at a time.
         </p>
         <p>
-          Aiming to grow and build great work relationships, and even
+          I'm aiming to grow and build great work relationships—and even
           friendships. My priorities are quality, consistency, communication and
-          growth.
+          growth, whether I'm designing custom Minecraft thumbnails or editing
+          your next reel.
         </p>
       </Modal>
 
-      <Modal open={openModal === 'process'} onClose={close} title="Process">
+      <Modal open={openModal === 'process'} onClose={close} title="My Process">
         <p>
           My process starts with audio corrections, color grading and image
           enhancement, if needed.
         </p>
         <p>
-          Followed by cuts to make your content get the point across with
-          minimal time wasted.
+          Then I use cuts to get your point across with minimal time wasted.
         </p>
         <p>
-          Then, I apply graphics to better demonstrate what's being explained in
-          your reels, followed by nice animations to catch the eye of the
-          viewer.
+          After that, I add graphics to better demonstrate what's being explained
+          in your reels, followed by clean animations that catch the viewer's eye.
         </p>
         <p>
-          As a very important step, I add text and subtitles as requested by the
-          client, highlighting key aspects of your speech.
+          As a very important step, I add text and subtitles as requested,
+          highlighting key aspects of your speech.
         </p>
         <p>
           Last but not least, I add fitting music and sound effects that make
